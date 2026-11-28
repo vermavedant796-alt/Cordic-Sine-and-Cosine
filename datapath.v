@@ -11,11 +11,10 @@ module datapath (
     output reg signed [15:0] z
 );
 
-
 wire signed [15:0] x_shift = x>>> idx;
 wire signed [15:0] y_shift= y>>>idx;
 
-always @ (posedge clk, negedge rst){
+always @ (posedge clk)
     begin
 
         if(!rst)
@@ -29,14 +28,14 @@ always @ (posedge clk, negedge rst){
             begin
                  
             x<= 16'sd9949;
-            y<=0;
+            y<= 16'sd0;
             z<= angle_in;
 
             end
         
         else if(step)
             begin
-                if (z>=0) begin
+                if (z>=16'sd0) begin
                     x <= x - y_shift;
                     y<= y + x_shift;
                     z<= z- atan;                    
@@ -53,7 +52,6 @@ always @ (posedge clk, negedge rst){
             end
         
     end
-}
 
     
 endmodule
