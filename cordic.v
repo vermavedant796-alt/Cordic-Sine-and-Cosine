@@ -17,7 +17,7 @@ module cordic (
     reg [1:0] state;
     reg [3:0] n;
 
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             state <= IDLE;
             n <= 0;
