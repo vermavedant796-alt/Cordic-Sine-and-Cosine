@@ -44,7 +44,7 @@ module sincos (
     end
 
     //control FSM
-    cordic ctrl (
+    controlpath ctrl (
         .clk(clk),
         .rst_n(rst_n),
         .start(start),
