@@ -57,7 +57,7 @@ module sincos (
         .z()
     );
     
-    sign_adjustment(
+    sign_adjustment sa(
         .x(x),
         .y(y),
         .sign_sin(sign_sin),
