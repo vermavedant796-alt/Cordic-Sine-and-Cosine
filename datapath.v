@@ -4,7 +4,7 @@ module datapath (
     input load,
     input step,
     input signed [16:0]  angle_in,
-    input signed [15:0]  atan,
+    input signed [16:0]  atan,
     input [3:0] idx,
     output reg signed [15:0] x,
     output reg signed [15:0] y,
@@ -21,7 +21,7 @@ always @ (posedge clk)
             begin
                 x<= 16'sd0;
                 y <= 16'sd0;
-                z<= 16'sd0;
+                z<= 17'sd0;
             end
         
         else if(load)
@@ -35,7 +35,7 @@ always @ (posedge clk)
         
         else if(step)
             begin
-                if (z>=16'sd0) begin
+                if (z>=17'sd0) begin
                     x <= x - y_shift;
                     y<= y + x_shift;
                     z<= z- atan;                    

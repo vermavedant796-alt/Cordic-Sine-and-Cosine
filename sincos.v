@@ -12,7 +12,7 @@ module sincos (
     wire load;
     wire step;
     wire [3:0] idx;
-    wire signed [15:0] step_angle;
+    wire signed [16:0] step_angle;
     wire sign_sin;
     wire sign_cos;
     wire [16:0] reduced_angle;
