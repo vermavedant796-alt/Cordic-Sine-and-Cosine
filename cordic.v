@@ -6,53 +6,39 @@ module cordic (
     output load,
     output step,
     output reg [3:0] idx,
-    output done
+    output reg done
 );
 
-    parameter IDLE = 0;
-    parameter LOAD = 1;
-    parameter RUN  = 2;
-    parameter DONE = 3;
 
-    reg [1:0] state;
+    reg busy;
     reg [3:0] n;
 
+    assign load = !busy && start;
+    assign step = busy;
+
     always @(posedge clk) begin
+        done <= 1'b0;
+
         if (!rst_n) begin
-            state <= IDLE;
-            n <= 0;
-            idx <= 0;
+            busy <= 1'b0;
+            idx  <= 4'd0;
+            n    <= 4'd0;
         end
-        else begin
-            case (state)
-                IDLE: begin
-                    if (start) begin
-                        n <= n_iter;
-                        idx <= 0;
-                        state <= LOAD;
-                    end
-                end
-                LOAD: begin
-                    if (n == 0)
-                        state <= DONE;
-                    else
-                        state <= RUN;
-                end
-                RUN: begin
-                    if (idx == n - 1)
-                        state <= DONE;
-                    else
-                        idx <= idx + 1;
-                end
-                DONE: begin
-                    state <= IDLE;
-                end
-            endcase
+        else if (load) begin
+            n    <= n_iter;
+            idx  <= 4'd0;
+            busy <= (n_iter != 4'd0);
+            done <= (n_iter == 4'd0);
+        end
+        else if (busy) begin
+            if (idx == n - 1) begin
+                busy <= 1'b0;
+                done <= 1'b1;
+            end
+            else
+                idx <= idx + 1'b1;
         end
     end
 
-    assign load = (state == LOAD);
-    assign step = (state == RUN);
-    assign done = (state == DONE);
-
+ 
 endmodule
