@@ -15,7 +15,7 @@ module sincos (
     wire signed [16:0] step_angle;
     wire sign_sin;
     wire sign_cos;
-    wire [16:0] reduced_angle;
+    wire signed [16:0] reduced_angle;
     wire signed [15:0] x;
     wire signed [15:0] y;
 
