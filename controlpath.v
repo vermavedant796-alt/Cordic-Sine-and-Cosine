@@ -1,4 +1,4 @@
-module cordic (
+module controlpath(
     input            clk,
     input            rst_n,
     input            start,
