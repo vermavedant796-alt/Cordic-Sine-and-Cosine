@@ -1,7 +1,7 @@
 module full_circle(
    
     input signed [16:0] angle_in,
-    output signed reg [16:0] reduced_angle,
+    output reg signed [16:0] reduced_angle,
     
     output reg sign_sin,
     output reg sign_cos
