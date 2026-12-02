@@ -3,12 +3,12 @@ module datapath (
     input rst,
     input load,
     input step,
-    input signed [15:0]  angle_in,
+    input signed [16:0]  angle_in,
     input signed [15:0]  atan,
     input [3:0] idx,
     output reg signed [15:0] x,
     output reg signed [15:0] y,
-    output reg signed [15:0] z
+    output reg signed [16:0] z
 );
 
 wire signed [15:0] x_shift = x>>> idx;
