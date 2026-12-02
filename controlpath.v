@@ -1,14 +1,14 @@
 module controlpath(
-    input            clk,
-    input            rst_n,
-    input            start,
-    input      [3:0] n_iter,
-    output           load,
-    output           step,
+    input clk,
+    input rst_n,
+    input start,
+    input [3:0] n_iter,
+    output load,
+    output step,
     output reg [3:0] idx,
-    output reg       done
+    output reg done
 );
-    reg       busy;
+    reg busy;
     reg [3:0] n;
     assign load = !busy && start;
     assign step = busy;
